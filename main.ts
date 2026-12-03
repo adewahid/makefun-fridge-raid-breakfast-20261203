@@ -27,4 +27,10 @@ Protein: about 38g per serving (eggs 12g + cottage cheese 11g + cheddar 7g + bre
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", recipe + "\n", "utf8");
+
+// The gate seals entry.txt at 1-1000 UTF-8 characters; fail loudly instead
+// of shipping an entry the scorer would list as invalid.
+if (recipe.length < 1 || recipe.length > 1000) {
+  throw new Error(`entry is ${recipe.length} characters, outside the 1-1000 gate`);
+}
 console.log(`Wrote /output/entry.txt (${recipe.length} characters).`);
